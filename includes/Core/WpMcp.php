@@ -140,6 +140,17 @@ class WpMcp {
 				// This is to ensure that the rest_api_init hook is not called too early.
 				// We use a priority of 20000 to ensure that the rest_api_init hook is called after the rest_api_init hook of the FeaturesAPI plugin.
 				add_action( 'rest_api_init', array( $this, 'wordpress_mcp_init' ), 20000 );
+				
+				// Also initialize for WP-CLI context since rest_api_init doesn't fire in CLI.
+				if ( defined( 'WP_CLI' ) && WP_CLI ) {
+					// Add hooks for various CLI contexts
+					add_action( 'plugins_loaded', array( $this, 'wordpress_mcp_init' ), 999 );
+					add_action( 'cli_init', array( $this, 'wordpress_mcp_init' ), 10 );
+					// Also trigger immediately if plugins are already loaded
+					if ( did_action( 'plugins_loaded' ) ) {
+						add_action( 'wp_loaded', array( $this, 'wordpress_mcp_init' ), 1 );
+					}
+				}
 
 				self::$initialized = true;
 			}
