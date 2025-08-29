@@ -192,6 +192,15 @@ const ToolsTab = () => {
 													  )
 											}
 										/>
+										{ ! tool.tool_type_enabled && (
+											<div style={ { marginTop: '5px', fontSize: '12px', color: '#666' } }>
+												<em>
+													{ tool.type === 'create' && __( 'Create tools are globally disabled. Enable in Settings tab.', 'wordpress-mcp' ) }
+													{ tool.type === 'update' && __( 'Update tools are globally disabled. Enable in Settings tab.', 'wordpress-mcp' ) }
+													{ tool.type === 'delete' && __( 'Delete tools are globally disabled. Enable in Settings tab.', 'wordpress-mcp' ) }
+												</em>
+											</div>
+										) }
 									</td>
 								</tr>
 							) ) }
